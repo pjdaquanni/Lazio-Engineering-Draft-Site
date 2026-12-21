@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lazio Engineering | Medical Device Engineering</title>
+<meta name="description" content="Lazio Engineering designs and develops interventional and other medical devices, with a specialty in guidewires, from first concept to regulatory clearance and launch.">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#17100a);
+--ink:light-dark(#22160d,#f2ebe3);
+--soft:light-dark(#5f5045,#c2b3a3);
+--blue:light-dark(#5e3519,#3d2210);
+--blue2:light-dark(#7a4522,#6b3c1d);
+--mist:light-dark(#f6f0e8,#2a1c12);
+--line:light-dark(#e6dccf,#3a2a1d);
+--acc:#BF9C6D;--brown:#8B5229;
+--accInk:light-dark(#8B5229,#d4b48a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Jost,Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(36px,5.2vw,58px);font-weight:600;letter-spacing:-.01em}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:600;letter-spacing:-.005em}
+h3{font-size:20px;font-weight:600;line-height:1.25}
+p{margin:0}
+a{color:inherit}
+img,svg{max-width:100%;display:block}
+.band{padding-block:clamp(48px,7vw,104px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.note{font-size:13px;color:var(--soft);margin-top:20px}
+.note b{color:var(--accInk);font-weight:600}
+/* nav */
+header{position:sticky;top:0;z-index:10;background:#fff;color:#22160d;border-bottom:3px solid var(--acc);padding-inline:max(5vw,16px)}
+header .wrap{display:flex;align-items:center;gap:24px;min-height:64px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none;font:800 20px Jost,sans-serif;letter-spacing:-.01em}
+.logo img{height:44px;width:auto}footer .logo img{height:52px}
+nav{margin-left:auto;display:flex;gap:4px;flex-wrap:wrap}
+nav a{text-decoration:none;padding:10px 12px;border-radius:6px;font-weight:500;font-size:15px;color:#3a2a1d}
+nav a:hover,nav a:focus-visible{color:#8B5229;background:#f6f0e8}
+nav a.cta{background:var(--brown);color:#fff;font-weight:600}
+nav a.cta:hover{background:#6e3f1e}
+
+@media(max-width:720px){nav a:not(.cta){display:none}}
+/* hero */
+.hero{background:var(--blue);color:#fff;padding-top:clamp(32px,5vw,72px);padding-bottom:0;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .wrap{grid-template-columns:minmax(0,1fr)}}
+.hero p.lede{font-size:clamp(17px,1.5vw,19px);color:#ecdcc8;margin-top:20px;max-width:34em}
+.btns{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:8px;font-weight:600;text-decoration:none;border:2px solid transparent}
+.btn.p{background:var(--acc);color:#1f130a}
+.btn.p:hover{background:#a9855a}
+.btn.g{border-color:#ffffff55;color:#fff}
+.btn.g:hover{border-color:#fff}
+.btn:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible,nav a:focus-visible{outline:3px solid var(--brown);outline-offset:2px}
+.hero .art{align-self:end;margin-right:calc(-1 * max(5vw,16px))}
+.hero svg.bridge{width:100%;height:auto}
+.hero .tag{font-size:13px;color:#d4bf9f;margin-top:28px;padding-bottom:clamp(32px,5vw,72px)}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:0 48px;margin-top:44px;border-top:2px solid var(--ink)}
+.svc article{padding:28px 0 32px;border-bottom:1px solid var(--line)}
+.svc svg{width:52px;height:52px;margin-bottom:18px}
+.svc p{color:var(--soft);margin-top:10px}
+.svc ul{margin:12px 0 0;padding-left:18px;color:var(--soft);font-size:15.5px}
+.svc li{margin:3px 0}
+.edu{background:var(--blue);color:#fff}
+.edu .body{color:#ecdcc8}
+.edu .eb{color:var(--acc)}
+.edu .topics{margin-top:20px;font-weight:600;color:#fff}
+.edu .note{color:#d4bf9f}.edu .note b{color:#fff}
+.edu .more{color:var(--acc)}
+.edu .pane{border-radius:14px;overflow:hidden}
+.edu .pane svg{width:100%;height:auto}
+.head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 56px;align-items:end}
+.head p{color:var(--soft);font-size:17px}
+@media(max-width:760px){.head{grid-template-columns:minmax(0,1fr)}}
+/* process */
+.proc{background:var(--mist)}
+.steps{list-style:none;padding:0;margin:44px 0 0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;counter-reset:s}
+@media(max-width:860px){.steps{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.steps{grid-template-columns:minmax(0,1fr)}}
+.steps li{position:relative;padding:28px 24px 8px 0}
+.steps li::before{content:"";position:absolute;top:8px;left:0;right:0;height:4px;background:var(--blue2)}
+.steps li:first-child::before{background:var(--acc)}
+.steps li::after{content:"";position:absolute;top:2px;left:0;width:16px;height:16px;border-radius:50%;background:var(--bg);border:4px solid var(--blue2)}
+.steps li:first-child::after{border-color:var(--acc)}
+.steps h3{margin-top:12px}
+.steps p{color:var(--soft);margin-top:8px;font-size:15.5px}
+/* projects */
+.proj{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px;margin-top:44px}
+@media(max-width:700px){.proj{grid-template-columns:minmax(0,1fr)}}
+.proj .card{flex-direction:row}
+.proj .card .pic{flex:0 0 40%;aspect-ratio:auto;min-height:220px;background:#7a4522;display:flex;align-items:center}
+.proj .card .txt{align-self:center}
+.pts{margin:10px 0 0;padding-left:18px;color:var(--soft);font-size:15.5px}
+.pts li{margin:4px 0}
+@media(max-width:520px){.proj .card{flex-direction:column}.proj .card .pic{flex:none;aspect-ratio:16/10;min-height:0}}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;overflow:hidden;display:flex;flex-direction:column}
+.card .pic{aspect-ratio:16/10;background:var(--blue)}
+.card .pic svg{width:100%;height:100%}
+.card .txt{padding:20px 22px 24px}
+.card .meta{font-size:13.5px;color:var(--accInk);font-weight:600}
+.card h3{margin-top:6px}
+.card p{color:var(--soft);margin-top:8px;font-size:15.5px}
+/* about */
+.about{background:var(--blue);color:#fff}
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px 72px}
+@media(max-width:860px){.about .wrap{grid-template-columns:minmax(0,1fr)}}
+.about p{color:#ecdcc8;margin-top:16px;font-size:17px}
+.vals{display:grid;gap:0;border-top:1px solid #ffffff33;align-self:start}
+.vals div{padding:20px 0;border-bottom:1px solid #ffffff33;display:grid;grid-template-columns:40px minmax(0,1fr);gap:16px}
+.vals svg{width:32px;height:32px}
+.vals h3{color:#fff;font-size:18px}
+.vals p{margin-top:4px;font-size:15.5px}
+.about .note{color:#d4bf9f}
+/* contact */
+.contact .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px}
+@media(max-width:860px){.contact .wrap{grid-template-columns:minmax(0,1fr)}}
+.info{margin-top:28px;display:grid;gap:18px}
+.info div{display:grid;grid-template-columns:110px minmax(0,1fr);gap:12px;padding-bottom:16px;border-bottom:1px solid var(--line)}
+.info span{color:var(--soft);font-size:14.5px}
+.info strong{font-weight:500;overflow-wrap:anywhere}
+form{background:var(--mist);border-radius:14px;padding:clamp(20px,3vw,36px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:560px){form{grid-template-columns:minmax(0,1fr)}}
+label{display:grid;gap:6px;font-size:14.5px;font-weight:500}
+label.full{grid-column:1/-1}
+input,textarea,select{font:16px Inter,sans-serif;padding:12px 14px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);min-height:48px;width:100%}
+textarea{min-height:130px;resize:vertical}
+button{font:600 16px Inter,sans-serif;min-height:50px;padding:0 26px;border:0;border-radius:8px;background:var(--brown);color:#fff;cursor:pointer;justify-self:start}
+button:hover{background:#6e3f1e}
+#msg{grid-column:1/-1;font-size:14.5px;color:var(--soft);min-height:1.4em}
+/* footer */
+footer{background:#1f130a;color:#d4bf9f;padding:40px max(5vw,16px)}
+footer .logo{color:#fff}
+footer .sp{margin-left:auto;font-size:14px}
+footer nav a{color:#d4bf9f;font-size:14px;padding:8px}
+.eb,.head .eb{font-size:15px;font-weight:600;color:var(--accInk);margin-bottom:12px}
+.body{color:var(--soft);font-size:17px;margin-top:16px}
+.stats{background:var(--blue2);color:#fff;padding-block:clamp(32px,4vw,56px)}
+.st{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+@media(max-width:760px){.st{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.st div{border-left:3px solid var(--acc);padding-left:16px}
+.st strong{display:block;font:600 clamp(34px,4vw,52px)/1 Jost,sans-serif;color:#fff}
+.st span{display:block;margin-top:8px;color:#ecdcc8;font-size:15px}
+.stats .note{color:#e3d2b8}.stats .note b{color:#fff}
+.aud{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:24px;margin-top:44px}
+.aud article{border:1px solid var(--line);border-radius:12px;padding:28px;display:flex;flex-direction:column}
+.aud svg{width:52px;height:52px;margin-bottom:18px}
+.aud ul{margin:14px 0 20px;padding-left:18px;color:var(--soft)}
+.aud li{margin:4px 0}
+.more{margin-top:auto;font-weight:600;color:var(--accInk);text-decoration:none;padding:10px 0;display:inline-block}
+.more:hover{text-decoration:underline}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:center}
+@media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+.portrait{position:relative;border-radius:14px;overflow:hidden;max-width:460px}
+.portrait svg,.portrait img{width:100%;height:auto;display:block}
+.portrait span{position:absolute;left:16px;bottom:16px;background:#3a200fcc;color:#fff;font-size:13px;padding:6px 10px;border-radius:6px}
+.cta{background:var(--acc);color:#1f130a;text-align:center}
+.cta .eb{color:#5e3519}
+.cta p{font-size:18px;margin:16px auto 28px;max-width:34em}
+.cta .btn.p{background:#5e3519;color:#fff}.cta .btn.p:hover{background:#3a200f}
+footer .fg{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:32px;padding-bottom:28px;border-bottom:1px solid #ffffff22}
+@media(max-width:640px){footer .fg{grid-template-columns:minmax(0,1fr)}}
+footer h3{color:#fff;font-size:16px;margin-bottom:10px}
+footer .fg a:not(.logo){display:block;text-decoration:none;padding:6px 0;font-size:15px}
+footer a:hover{color:#fff}
+footer .tl{margin-top:14px;max-width:30em;font-size:15px}
+footer .fb{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;padding-top:20px;font-size:14px}
+footer .legal{font-size:12px;line-height:1.6;opacity:.7;margin:14px 0 0;max-width:none}
+.gw{align-items:start}
+.client{margin-top:28px;display:flex;gap:6px 32px;align-items:baseline;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.client span{color:var(--soft);font-size:14.5px;flex-basis:100%}
+.client strong{font:600 24px Jost,sans-serif;color:var(--brown)}
+.feat{background:var(--blue);color:#fff;border-radius:14px;padding:clamp(24px,3vw,40px)}
+.feat h3{font-size:clamp(24px,2.4vw,30px);color:#fff}
+.caps.apps{grid-template-columns:minmax(0,1fr)}
+.caps.apps li{font:500 clamp(19px,1.8vw,22px) Jost,sans-serif;padding:18px 0 18px 30px}
+.caps.apps li::before{top:31px}
+.feat>p{color:#ecdcc8;margin-top:10px}
+.badge{display:inline-block;background:var(--acc);color:#1f130a;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px}
+.caps{list-style:none;padding:0;margin:22px 0 0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:0 24px}
+.caps li{padding:10px 0 10px 26px;border-top:1px solid #ffffff2a;position:relative;color:#f1e6d6}
+.caps li::before{content:"";position:absolute;left:0;top:18px;width:12px;height:4px;background:var(--acc);border-radius:2px}
+.feat .note{color:#d4bf9f}.feat .note b{color:#fff}
+.also{margin-top:36px;display:flex;gap:12px 32px;flex-wrap:wrap;align-items:baseline}
+.also h3{font-size:18px}
+.also ul{margin:0;padding-left:18px;display:flex;gap:8px 36px;flex-wrap:wrap;color:var(--ink)}
+.cred{margin-top:10px;font-weight:600;color:var(--brown)}
+.cos{list-style:none;padding:0;margin:20px 0 4px;display:flex;flex-wrap:wrap;gap:8px}
+.cos li{border:1px solid var(--line);background:var(--bg);border-radius:999px;padding:6px 14px;font-size:14.5px;font-weight:500}
+.apl{margin-top:24px;font-weight:600}
+.apl+.cos{margin-top:10px}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.contact .wrap.one{display:block;text-align:center}
+.contact .one .body{margin-inline:auto}
+.mail{margin-top:24px}
+.mail .btn{font-size:18px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <a class="logo" href="#top" aria-label="Lazio Engineering home"><img src="img/logo.png" alt="Lazio Engineering"></a>
+    <nav aria-label="Main">
+      <a href="#services">Services</a>
+      <a href="#guidewires">Guidewires</a>
+      <a href="#innovations">Innovations</a>
+      <a href="#about">About</a>
+      <a class="cta" href="#contact">Get in touch</a>
+    </nav>
+  </div>
+</header>
+
+<section class="band hero" id="top">
+  <div class="wrap">
+    <div>
+      <h1>Medical device engineering, from first concept to regulatory clearance and launch.</h1>
+      <p class="lede">Lazio Engineering designs and develops interventional and other medical devices and builds startup companies up for success.</p>
+      <div class="btns">
+        <a class="btn p" href="#services">Explore our services</a>
+        <a class="btn g" href="#innovations">See our work</a>
+      </div>
+      <p class="tag" aria-hidden="true"></p>
+    </div>
+    <div class="art">
+      <svg class="bridge" viewBox="0 0 760 520" role="img" aria-label="Illustration of a guidewire passing from a guide catheter in the aorta through the left main into the left anterior descending coronary artery of the heart">
+        <defs>
+          <pattern id="grid" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" fill="none" stroke="#fff" stroke-opacity=".06"/></pattern>
+          <radialGradient id="glow" cx=".5" cy=".55" r=".55"><stop offset="0" stop-color="#8a5a36"/><stop offset="1" stop-color="#5e3519" stop-opacity="0"/></radialGradient>
+          <linearGradient id="myo" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d48f68"/><stop offset=".55" stop-color="#a85a38"/><stop offset="1" stop-color="#6e3018"/></linearGradient>
+          <linearGradient id="ves" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8b08c"/><stop offset="1" stop-color="#b9714c"/></linearGradient>
+          <linearGradient id="pa" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#b47a5c"/><stop offset="1" stop-color="#7e4a32"/></linearGradient>
+          <clipPath id="hc"><path d="M300 178 C228 180 178 240 190 318 C202 396 290 452 404 492 C478 458 566 398 594 318 C618 246 584 180 512 172 C470 168 444 182 424 198 C392 180 352 176 300 178Z"/></clipPath>
+        </defs>
+        <rect width="760" height="520" fill="#5e3519"/>
+        <rect width="760" height="520" fill="url(#grid)"/>
+        <ellipse cx="400" cy="300" rx="330" ry="250" fill="url(#glow)"/>
+        <!-- descending aorta behind -->
+        <path d="M585 118 C612 170 622 260 626 520" stroke="#8e5638" stroke-width="40" fill="none"/>
+        <!-- pulmonary trunk -->
+        <path d="M352 214 C340 170 330 140 300 112 M318 130 C290 120 262 122 236 132" stroke="url(#pa)" stroke-width="36" fill="none" stroke-linecap="round"/>
+        <!-- heart -->
+        <path d="M300 178 C228 180 178 240 190 318 C202 396 290 452 404 492 C478 458 566 398 594 318 C618 246 584 180 512 172 C470 168 444 182 424 198 C392 180 352 176 300 178Z" fill="url(#myo)"/>
+        <g clip-path="url(#hc)">
+          <path d="M440 170 C470 260 520 360 600 420 V520 H760 V160Z" fill="#5a2410" opacity=".28"/>
+          <ellipse cx="290" cy="270" rx="70" ry="44" fill="#fff" opacity=".12" transform="rotate(-25 290 270)"/>
+          <!-- interventricular groove -->
+          <path d="M452 226 C444 300 434 380 412 488" stroke="#6e3018" stroke-width="16" stroke-opacity=".35" fill="none"/>
+        </g>
+        <!-- ascending aorta and arch -->
+        <path d="M400 214 C392 160 398 108 440 82 C490 52 556 62 585 118" stroke="url(#ves)" stroke-width="50" fill="none"/>
+        <path d="M424 70 C470 50 530 52 566 84" stroke="#fff" stroke-opacity=".28" stroke-width="8" fill="none" stroke-linecap="round"/>
+        <g stroke="#e8b08c" stroke-width="12" stroke-linecap="round"><path d="M452 66V34M490 58V24M526 62V30"/></g>
+        <!-- coronary arteries -->
+        <g fill="none" stroke-linecap="round">
+          <g stroke="#f6e1cb" stroke-width="9">
+            <path d="M418 206 C432 212 444 218 452 226"/>
+            <path d="M452 226 C446 300 436 380 414 470"/>
+            <path d="M452 226 C506 226 556 252 578 316 C584 340 582 360 576 380"/>
+            <path d="M444 300 C470 312 490 330 504 356M436 370 C458 382 474 400 484 424"/>
+            <path d="M386 210 C330 222 262 252 232 318 C216 360 236 410 292 446"/>
+            <path d="M260 280 C280 300 300 316 330 326"/>
+          </g>
+          <g stroke="#b9714c" stroke-width="2" stroke-opacity=".7">
+            <path d="M452 226 C446 300 436 380 414 470"/>
+            <path d="M386 210 C330 222 262 252 232 318 C216 360 236 410 292 446"/>
+          </g>
+        </g>
+        <!-- guide catheter -->
+        <path d="M626 520 C622 300 618 190 585 128 C556 74 486 66 446 90 C410 112 404 160 410 196 C412 204 416 206 420 206" stroke="#2e190b" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <path d="M626 520 C622 300 618 190 585 128 C556 74 486 66 446 90 C410 112 404 160 410 196 C412 204 416 206 420 206" stroke="#BF9C6D" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <!-- guidewire -->
+        <path d="M420 206 C432 212 444 218 452 226 C446 300 436 380 418 456 C416 464 410 470 404 472" stroke="#fff" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <circle cx="404" cy="472" r="5" fill="#BF9C6D" stroke="#fff" stroke-width="2"/>
+
+      </svg>
+    </div>
+  </div>
+</section>
+
+<section class="band stats" aria-label="Key figures">
+  <div class="wrap">
+    <div class="st" id="st"></div>
+  </div>
+</section>
+
+<section class="band proc" id="clients">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eb">Who we work with</p><h2>Engineering support for everyone who brings a device to market.</h2></div>
+      <p>Device companies and investors each need something different from an engineer. Here's where we help each of them.</p>
+    </div>
+    <div class="aud" id="aud"></div>
+  </div>
+</section>
+
+<section class="band" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eb">Services</p><h2>Practical help at every stage of device development.</h2></div>
+      <p>Bring us in for a single question, or as your project quarterback: the one partner who manages every technical aspect of your program, from design and development to quality systems and supplier management.</p>
+    </div>
+    <div class="svc" id="svc"></div>
+  </div>
+</section>
+
+<section class="band proc" id="guidewires">
+  <div class="wrap two gw">
+    <div>
+      <p class="eb">Our specialty</p>
+      <h2>Guidewires are where we go deepest.</h2>
+      <p class="body">Alongside our broader device work, we have particular depth in guidewires: the small, demanding devices that interventional procedures depend on. We have experience taking dozens of designs from concept to working prototype, and several through FDA 510(k) clearance and commercialization.</p>
+      <p class="body">That depth means faster, better decisions on materials, tip design, coatings and testing, manufacturer selection and management, and fewer surprises on the way to clearance.</p>
+      <div class="client"><span>Key clients</span><strong>ElectroWire Medical</strong><strong>Verto Medical</strong></div>
+    </div>
+    <div class="feat">
+      <h3>Guidewire applications</h3>
+      <ul class="caps apps"><li>FFR and sensing</li><li>Coronary and peripheral access</li><li>Structural heart</li><li>Embolic protection</li></ul>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="about">
+  <div class="wrap two">
+    <div class="portrait"><img src="img/peter.jpg" alt="Peter D'Aquanni, founder of Lazio Engineering" width="700" height="840"></div>
+    <div>
+      <p class="eb">About Lazio Engineering</p>
+      <h2>Founded by Peter D'Aquanni.</h2>
+      <p class="cred">BS, Materials Engineering</p>
+      <p class="body">Peter founded Lazio Engineering to give device companies direct access to his hands-on device development and operational experience.</p>
+      <p class="body">Prior to founding Lazio, Peter was part of the leadership team at Rev.1 Engineering, working directly with dozens of founders and medical device firms for 11 years to support them with the technical resources they needed to advance their technologies and their operations.</p>
+      <p class="body">Previous experience also includes engineering roles at Guidant, Abbott Vascular and Nexeon MedSystems.</p>
+      <ul class="cos"><li>Rev.1 Engineering</li><li>ElectroWire Medical</li><li>Nexeon MedSystems</li><li>Abbott Vascular</li><li>Guidant</li></ul>
+      <a class="more" href="https://www.linkedin.com/in/pjdaquanni" target="_blank" rel="noopener">Peter on LinkedIn</a>
+      
+    </div>
+  </div>
+</section>
+
+<section class="band proc" id="innovations">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eb">Innovations</p><h2>From prototype bench to cleared product.</h2></div>
+      <p>Devices we have designed, developed and taken through regulatory clearance, across several clinical areas.</p>
+    </div>
+    <div class="proj" id="proj"></div>
+  </div>
+</section>
+
+<section class="band cta" id="contact">
+  <div class="wrap">
+    <p class="eb">Get in touch</p>
+    <h2>Let's talk about your device.</h2>
+    <p>Whether it's a sketch, a prototype or a product heading to market, a short call is the quickest way to see how we can help.</p>
+    <a id="ml" class="btn p" href="#contact">Contact us</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap fg">
+    <div>
+      <a class="logo" href="#top"><img src="img/logo-white.png" alt="Lazio Engineering"></a>
+      <p class="tl">Medical device design and development.</p>
+    </div>
+    <div><h3>Services</h3><a href="#services">Consulting and CAD</a><a href="#guidewires">Guidewires</a><a href="#innovations">Innovations</a></div>
+    <div><h3>Company</h3><a href="#about">About</a><a href="https://www.linkedin.com/in/pjdaquanni" target="_blank" rel="noopener">LinkedIn</a><a href="#contact">Contact</a></div>
+  </div>
+  <div class="wrap fb"><span>© 2026 Lazio Engineering LLC</span></div>
+  <div class="wrap"><p class="legal">LightningWire&trade; is a trademark of ElectroWire Medical. SOLIDWORKS&reg; is a registered trademark of Dassault Syst&egrave;mes SolidWorks Corporation; Lazio Engineering LLC is not affiliated with or endorsed by Dassault Syst&egrave;mes.</p></div>
+</footer>
+
+<script>
+{
+const box=(d)=>`<svg viewBox="0 0 52 52" aria-hidden="true"><rect x="2" y="2" width="48" height="48" rx="10" fill="var(--mist)"/>${d}</svg>`;
+const S='stroke="var(--brown)" stroke-width="2.6" fill="none" stroke-linecap="round" stroke-linejoin="round"';
+const A='#BF9C6D';
+const ic={
+ dev:box(`<rect x="10" y="22" width="26" height="9" rx="3" ${S}/><path d="M36 24h4v5h-4M10 26.5H6" ${S}/><rect x="15" y="24.5" width="9" height="4" rx="1" fill="${A}"/>`),
+ inv:box(`<circle cx="23" cy="23" r="9" ${S}/><path d="M30 30l9 9" ${S}/><path d="M18 26l4-4 3 3 4-5" stroke="${A}" stroke-width="2.6" fill="none"/>`),
+ law:box(`<path d="M26 12v28M17 40h18M14 17h24" ${S}/><path d="M14 17l-5 11h10zM38 17l-5 11h10z" ${S}/><circle cx="26" cy="12" r="2.5" fill="${A}"/>`),
+ ip:box(`<path d="M26 11a9 9 0 0 0-5 16.5V32h10v-4.5A9 9 0 0 0 26 11z" ${S}/><path d="M22 37h8" ${S}/><circle cx="26" cy="20" r="3" fill="${A}"/>`),
+ plan:box(`<rect x="12" y="13" width="28" height="27" rx="3" ${S}/><path d="M12 21h28M19 10v6M33 10v6" ${S}/><path d="M18 30l4 4 8-8" stroke="${A}" stroke-width="2.6" fill="none"/>`),
+ test:box(`<path d="M21 11h10M23 11v11l-9 15a3 3 0 0 0 2.6 4.5h18.8A3 3 0 0 0 38 37l-9-15V11" ${S}/><path d="M17 34h18" stroke="${A}" stroke-width="3"/>`),
+ dd:box(`<path d="M12 40V28M21 40V20M30 40V24M39 40V14" ${S}/><path d="M39 14l-4 3M39 14l3 4" stroke="${A}" stroke-width="2.6" fill="none"/>`),
+ proto:box(`<path d="M14 36l10-10M24 26l6-6 6 6-6 6zM12 40l4-4" ${S}/><circle cx="34" cy="18" r="3" fill="${A}"/>`),
+ gw:box(`<path d="M8 36 C20 36 26 18 34 16 C42 14 44 22 40 26" ${S}/><circle cx="40" cy="26" r="3" fill="${A}"/>`),
+ cad:box(`<path d="M26 11l13 7.5v15L26 41l-13-7.5v-15z" ${S}/><path d="M13 18.5L26 26l13-7.5M26 26v15" ${S}/><circle cx="26" cy="26" r="3" fill="${A}"/>`),
+ teach:box(`<path d="M8 20l18-8 18 8-18 8z" ${S}/><path d="M15 23v8c0 3 5 6 11 6s11-3 11-6v-8" ${S}/><path d="M44 20v10" stroke="${A}" stroke-width="2.6"/>`)
+};
+const stats=[['25+','Years in medical device development'],['6','FDA 510(k) clearances'],['100s','Devices prototyped'],['&gt;30','U.S. patents']];
+document.getElementById('st').innerHTML=stats.map(x=>`<div><strong>${x[0]}</strong><span>${x[1]}</span></div>`).join('');
+
+const aud=[
+ ['dev','For device companies and startups',['Concept design, CAD and prototyping','Experience building startup companies','Verification, validation and 510(k) support'],'#services'],
+ ['inv','For investors and innovators',['Technical due diligence on devices and teams','Feasibility and development risk','IP position and competitive landscape'],'#services']
+];
+document.getElementById('aud').innerHTML=aud.map(a=>`<article>${ic[a[0]]}<h3>${a[1]}</h3><ul>${a[2].map(i=>`<li>${i}</li>`).join('')}</ul><a class="more" href="${a[3]}">Learn more</a></article>`).join('');
+
+ const svc=[
+ ['ip','IP and innovation strategy','Turn an invention into a defensible position.',['Invention disclosures and support for patent counsel','Design-around and alternative concepts','IP plans aligned with the commercial goal']],
+ ['plan','Product development and design controls','Plan the program so it reaches the market in one piece.',['Development plans and design-control strategy','Design input and requirements review','Trade-offs across engineering, clinical, regulatory and cost','Design controls and quality systems aligned with ISO 13485']],
+ ['cad','CAD and design documentation','Expert-level SOLIDWORKS&reg; modeling for every stage of development.',['Product renderings','IP and patent drawings','Design specifications']],
+ ['test','Testing, verification and validation','Prove the device works, with evidence a reviewer accepts.',['Test method and standards selection','Protocols and acceptance criteria','Interpreting results and next steps']],
+ ['dd','Technology assessment, due diligence, and expert witness','Know what you are investing in before you commit.',['Technical feasibility and development risk','Regulatory complexity and path to market','Commercial potential and competition','Expert witness services']],
+ ['proto','Prototyping and vendor coordination','Get from a clinical need to parts you can hold and test.',['Prototype objectives and concept design','Selecting and managing machining, molding and test vendors','Design reviews and iteration']],
+];
+document.getElementById('svc').innerHTML=svc.map(s=>`<article>${ic[s[0]]}<h3>${s[1]}</h3><p>${s[2]}</p><ul>${s[3].map(i=>`<li>${i}</li>`).join('')}</ul></article>`).join('');
+
+
+
+const pic={
+ a:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="320" height="200" fill="#7a4522"/><g transform="translate(-46 18) scale(.82)"><g fill="none" stroke-linecap="round"><path d="M160 100 C180 100 186 80 172 68 C150 50 118 62 114 90 C110 124 140 146 172 142 C214 136 230 96 214 64 C196 30 146 22 112 40 C76 60 66 110 84 144 C100 172 140 184 180 178 L250 178" stroke="#2a160a" stroke-width="8"/><path d="M160 100 C180 100 186 80 172 68 C150 50 118 62 114 90 C110 124 140 146 172 142 C214 136 230 96 214 64 C196 30 146 22 112 40 C76 60 66 110 84 144 C100 172 140 184 180 178 L250 178" stroke="#BF9C6D" stroke-opacity=".55" stroke-width="2" transform="translate(-1 -2)"/></g><circle cx="160" cy="100" r="14" fill="#BF9C6D" fill-opacity=".25"/><circle cx="160" cy="100" r="5" fill="#f1e6d6"/><g stroke="#BF9C6D" stroke-width="2.5" stroke-linecap="round"><path d="M160 80 V72 M178 92 L185 88 M178 108 L185 112 M142 92 L135 88"/></g></g><path d="M253 64 C262 40 302 38 305 80 C308 122 282 152 240 152 C200 152 170 134 177 114 C184 94 228 102 260 100 C278 99 283 88 282 70" stroke="#e8dccb" stroke-width="4.5" fill="none" stroke-linecap="round"/><g><path d="M268 34 H296 L293 56 L286 62 V72 H278 V62 L271 56 Z" fill="#f1e6d6"/><path d="M273 34 V25 M282 34 V25 M291 34 V25" stroke="#e8dccb" stroke-width="4" stroke-linecap="round"/><path d="M285 37 L278 47 L283 47 L279 56 L289 44 L284 44 L287 37 Z" fill="#BF9C6D"/></g><g transform="rotate(25 228 118)"><path d="M228 56 C239 56 243 78 244 104 C245 132 242 156 236 176 L220 176 C214 156 211 132 212 104 C213 78 217 56 228 56 Z" fill="#f1e6d6"/><path d="M219 70 C217 94 216 124 218 158" stroke="#fff" stroke-opacity=".75" stroke-width="3" fill="none" stroke-linecap="round"/><ellipse cx="228" cy="112" rx="10" ry="18" fill="#e2d3bd"/><circle cx="228" cy="110" r="6.5" fill="#BF9C6D"/><rect x="221" y="176" width="14" height="9" rx="2" fill="#e2d3bd"/><rect x="223.5" y="185" width="9" height="11" rx="2" fill="#f1e6d6"/></g></svg>`,
+ b:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="320" height="200" fill="#7a4522"/><rect y="168" width="320" height="32" fill="#3a200f"/>${[0,1,2,3,4].map(i=>`<path d="M${30} ${50+i*24} H${200+i*8} C${250+i*8} ${50+i*24} ${262+i*8} ${80+i*24} ${240+i*8} ${92+i*24}" stroke="${i==2?'#BF9C6D':'#f1e6d6'}" stroke-width="5" fill="none" stroke-linecap="round" opacity="${1-i*.08}"/>`).join('')}</svg>`,
+ c:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="320" height="200" fill="#7a4522"/><rect y="168" width="320" height="32" fill="#3a200f"/><rect x="100" y="30" width="120" height="150" rx="6" fill="#f1e6d6"/><path d="M118 56h84M118 72h70M118 88h80M118 104h60" stroke="#c9ad84" stroke-width="5" stroke-linecap="round"/><circle cx="190" cy="148" r="18" fill="#BF9C6D"/><path d="M182 148l6 6 10-12" stroke="#fff" stroke-width="4" fill="none"/></svg>`,
+ d:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="320" height="200" fill="#7a4522"/><path d="M182 92 C168 128 176 172 214 182 C252 190 274 160 268 122 C265 104 258 94 252 88" fill="#f1e6d6" fill-opacity=".28" stroke="#f1e6d6" stroke-width="3" stroke-linejoin="round"/><path d="M196 150 C206 170 236 176 254 160" stroke="#f1e6d6" stroke-opacity=".35" stroke-width="2" fill="none"/><path d="M320 24 L254 86" stroke="#d9c3a2" stroke-width="9" stroke-linecap="round"/><ellipse cx="217" cy="90" rx="38" ry="11" transform="rotate(-8 217 90)" fill="none" stroke="#BF9C6D" stroke-width="5"/><path d="M-4 18 L166 68" stroke="#f1e6d6" stroke-width="10" stroke-linecap="round"/><path d="M-4 15 L166 65" stroke="#fff" stroke-opacity=".5" stroke-width="2"/><circle cx="168" cy="69" r="7" fill="#d9c3a2"/><path d="M170 66 C182 58 196 58 206 64" stroke="#f1e6d6" stroke-width="5" fill="none" stroke-linecap="round"/><path d="M170 72 C180 84 194 88 204 84" stroke="#f1e6d6" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="203" cy="74" rx="10" ry="8" fill="#BF9C6D" stroke="#5e3519" stroke-width="2"/></svg>`,
+ e:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="320" height="200" fill="#7a4522"/><rect x="110" y="70" width="100" height="60" rx="18" fill="#BF9C6D"/><path d="M20 100 C80 100 100 100 160 100 S260 60 300 60" stroke="#f1e6d6" stroke-width="8" fill="none" stroke-linecap="round"/></svg>`,
+ f:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="320" height="200" fill="#7a4522"/><ellipse cx="140" cy="100" rx="70" ry="44" fill="#f1e6d6"/><circle cx="140" cy="100" r="26" fill="#BF9C6D"/><circle cx="140" cy="100" r="10" fill="#3a200f"/><path d="M196 86 L290 50" stroke="#f1e6d6" stroke-width="7" stroke-linecap="round"/></svg>`
+};
+const proj=[
+ ['a','','LightningWire&trade; Transseptal Puncture System','A guidewire system for transseptal puncture, cleared through the FDA 510(k) pathway.',[],'https://www.electrowiremedical.com/'],
+ ['d','','Novel laparoscopic collection system','',['Project quarterback for founding team','Drove product development through contracted cross-functional team'],''],
+ ['e','','Catheter stabilizing system','',['IP development','Concept design'],''],
+ ['f','','Ophthalmic surgical tool','',['Design for manufacturing','Concept prototyping/testing'],'']
+];
+document.getElementById('proj').innerHTML=proj.map(p=>`<article class="card"><div class="pic">${pic[p[0]]}</div><div class="txt">${p[1]?`<p class="meta">${p[1]}</p>`:''}<h3>${p[2]}</h3>${p[3]?`<p>${p[3]}</p>`:''}${p[4].length?`<ul class="pts">${p[4].map(x=>`<li>${x}</li>`).join('')}</ul>`:''}${p[5]?`<a class="more" href="${p[5]}" target="_blank" rel="noopener">Learn more</a>`:''}</div></article>`).join('');
+
+{
+const to=['info',String.fromCharCode(64),'moc.gnireenigne-oizal'.split('').reverse().join('')].join('');
+const ml=document.getElementById('ml');
+ml.href='mai'+'lto:'+to;
+}
+}
+</script>
+</body>
+</html>
