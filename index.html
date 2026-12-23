@@ -158,6 +158,11 @@ footer nav a{color:#d4bf9f;font-size:14px;padding:8px}
 .more:hover{text-decoration:underline}
 .two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 72px;align-items:center}
 @media(max-width:860px){.two{grid-template-columns:minmax(0,1fr)}}
+#about .two{grid-template-columns:minmax(0,240px) minmax(0,1fr);align-items:start}
+#about .portrait{max-width:240px}
+#about .pcap{margin:12px 0 0;font-size:14px;line-height:1.4;color:var(--soft)}
+#about .pcap strong{display:block;font:600 17px Jost,sans-serif;color:var(--brown)}
+@media(max-width:860px){#about .two{grid-template-columns:minmax(0,1fr)}}
 .portrait{position:relative;border-radius:14px;overflow:hidden;max-width:460px}
 .portrait svg,.portrait img{width:100%;height:auto;display:block}
 .portrait span{position:absolute;left:16px;bottom:16px;background:#3a200fcc;color:#fff;font-size:13px;padding:6px 10px;border-radius:6px}
@@ -342,15 +347,12 @@ footer .legal{font-size:12px;line-height:1.6;opacity:.7;margin:14px 0 0;max-widt
 
 <section class="band proc" id="about">
   <div class="wrap two">
-    <div class="portrait"><img src="img/peter.jpg" alt="Peter D'Aquanni, founder of Lazio Engineering" width="700" height="840"></div>
+    <div><div class="portrait"><img src="img/peter.jpg" alt="Peter D'Aquanni, founder of Lazio Engineering" width="700" height="840"></div><p class="pcap"><strong>Peter D&rsquo;Aquanni</strong>Founder and Principal Engineer</p></div>
     <div>
-      <p class="eb">About Lazio Engineering</p>
-      <h2>Founded by Peter D'Aquanni.</h2>
-      <p class="cred">BS, Materials Engineering</p>
-      <p class="body">Peter founded Lazio Engineering to give device companies direct access to his hands-on device development and operational experience.</p>
+      <h2>Hands-on from concept to clearance.</h2>
+      <p class="body">Peter D'Aquanni founded Lazio Engineering to give device companies direct access to his 25+ years of device development and operational experience, and especially to help startup founders navigate the development process and to help them identify and work effectively with the perfect contract manufacturer(s) for their project. Many contract manufacturers promise broad capabilities. But, in reality, most excel at a few core competencies and outsource the rest. Peter's clients value having that insight on their side when choosing the right manufacturing partners.</p>
       <p class="body">Prior to founding Lazio, Peter was part of the leadership team at Rev.1 Engineering, working directly with dozens of founders and medical device firms for 11 years to support them with the technical resources they needed to advance their technologies and their operations.</p>
       <p class="body">Previous experience also includes engineering roles at Guidant, Abbott Vascular and Nexeon MedSystems. Peter is proud to have started his career as the lead design &amp; development engineer for the HI-TORQUE BALANCE MIDDLEWEIGHT UNIVERSAL (BMW) coronary guidewire &ndash; one of the most widely used coronary guidewires in the world.</p>
-      <ul class="cos"><li>Rev.1 Engineering</li><li>ElectroWire Medical</li><li>Nexeon MedSystems</li><li>Abbott Vascular</li><li>Guidant</li></ul>
       <a class="more" href="https://www.linkedin.com/in/pjdaquanni" target="_blank" rel="noopener">Peter on LinkedIn</a>
       
     </div>
