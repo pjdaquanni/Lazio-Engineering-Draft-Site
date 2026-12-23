@@ -177,6 +177,8 @@ footer .legal{font-size:12px;line-height:1.6;opacity:.7;margin:14px 0 0;max-widt
 .client{margin-top:28px;display:flex;gap:6px 32px;align-items:baseline;flex-wrap:wrap;padding:18px 0;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .client span{color:var(--soft);font-size:14.5px;flex-basis:100%}
 .client strong{font:600 24px Jost,sans-serif;color:var(--brown)}
+.client .ci{flex:1 1 240px}
+.client .ci p{margin:4px 0 0;font-size:15px;line-height:1.5;color:var(--soft)}
 .feat{background:var(--blue);color:#fff;border-radius:14px;padding:clamp(24px,3vw,40px)}
 .feat h3{font-size:clamp(24px,2.4vw,30px);color:#fff}
 .caps.apps{grid-template-columns:minmax(0,1fr)}
@@ -319,7 +321,7 @@ footer .legal{font-size:12px;line-height:1.6;opacity:.7;margin:14px 0 0;max-widt
       <h2>Guidewires are where we go deepest.</h2>
       <p class="body">Alongside our broader device work, we have particular depth in guidewires: the small, demanding devices that interventional procedures depend on. We have experience taking dozens of designs from concept to working prototype, and several through FDA 510(k) clearance and commercialization.</p>
       <p class="body">That depth means faster, better decisions on materials, tip design, coatings and testing, manufacturer selection and management, and fewer surprises on the way to clearance.</p>
-      <div class="client"><span>Key clients</span><strong>ElectroWire Medical</strong><strong>Verto Medical</strong></div>
+      <div class="client"><span>Key clients</span><div class="ci"><strong>ElectroWire Medical</strong><p>Manufacturer of the FDA-cleared LightningWire&reg; Transseptal Puncture System</p></div><div class="ci"><strong>Verto Medical</strong><p>Current stealth-mode company pursuing novel guidewire concepts for crossing the most challenging lesions</p></div></div>
     </div>
     <div class="feat">
       <h3>Guidewire applications</h3>
@@ -328,7 +330,17 @@ footer .legal{font-size:12px;line-height:1.6;opacity:.7;margin:14px 0 0;max-widt
   </div>
 </section>
 
-<section class="band" id="about">
+<section class="band" id="innovations">
+  <div class="wrap">
+    <div class="head">
+      <div><p class="eb">Innovations</p><h2>From prototype bench to cleared product.</h2></div>
+      <p>Exemplary devices and projects in which Lazio has made a meaningful contribution toward key milestones including company funding, feasibility, and  regulatory clearance.</p>
+    </div>
+    <div class="proj" id="proj"></div>
+  </div>
+</section>
+
+<section class="band proc" id="about">
   <div class="wrap two">
     <div class="portrait"><img src="img/peter.jpg" alt="Peter D'Aquanni, founder of Lazio Engineering" width="700" height="840"></div>
     <div>
@@ -337,21 +349,11 @@ footer .legal{font-size:12px;line-height:1.6;opacity:.7;margin:14px 0 0;max-widt
       <p class="cred">BS, Materials Engineering</p>
       <p class="body">Peter founded Lazio Engineering to give device companies direct access to his hands-on device development and operational experience.</p>
       <p class="body">Prior to founding Lazio, Peter was part of the leadership team at Rev.1 Engineering, working directly with dozens of founders and medical device firms for 11 years to support them with the technical resources they needed to advance their technologies and their operations.</p>
-      <p class="body">Previous experience also includes engineering roles at Guidant, Abbott Vascular and Nexeon MedSystems.</p>
+      <p class="body">Previous experience also includes engineering roles at Guidant, Abbott Vascular and Nexeon MedSystems. Peter is proud to have started his career as the lead design &amp; development engineer for the HI-TORQUE BALANCE MIDDLEWEIGHT UNIVERSAL (BMW) coronary guidewire &ndash; one of the most widely used coronary guidewires in the world.</p>
       <ul class="cos"><li>Rev.1 Engineering</li><li>ElectroWire Medical</li><li>Nexeon MedSystems</li><li>Abbott Vascular</li><li>Guidant</li></ul>
       <a class="more" href="https://www.linkedin.com/in/pjdaquanni" target="_blank" rel="noopener">Peter on LinkedIn</a>
       
     </div>
-  </div>
-</section>
-
-<section class="band proc" id="innovations">
-  <div class="wrap">
-    <div class="head">
-      <div><p class="eb">Innovations</p><h2>From prototype bench to cleared product.</h2></div>
-      <p>Exemplary devices and projects in which Lazio has made a meaningful contribution toward key milestones including company funding, feasibility, and  regulatory clearance.</p>
-    </div>
-    <div class="proj" id="proj"></div>
   </div>
 </section>
 
@@ -374,7 +376,7 @@ footer .legal{font-size:12px;line-height:1.6;opacity:.7;margin:14px 0 0;max-widt
     <div><h3>Company</h3><a href="#about">About</a><a href="https://www.linkedin.com/in/pjdaquanni" target="_blank" rel="noopener">LinkedIn</a><a href="#contact">Contact</a></div>
   </div>
   <div class="wrap fb"><span>© 2026 Lazio Engineering LLC</span></div>
-  <div class="wrap"><p class="legal">LightningWire&trade; is a trademark of ElectroWire Medical. SOLIDWORKS&reg; is a registered trademark of Dassault Syst&egrave;mes SolidWorks Corporation; Lazio Engineering LLC is not affiliated with or endorsed by Dassault Syst&egrave;mes.</p></div>
+  <div class="wrap"><p class="legal">LightningWire&reg; is a registered trademark of ElectroWire Medical. HI-TORQUE and BALANCE MIDDLEWEIGHT UNIVERSAL are trademarks of the Abbott group of companies; Lazio Engineering LLC is not affiliated with or endorsed by Abbott.</p></div>
 </footer>
 
 <script>
@@ -407,7 +409,7 @@ document.getElementById('aud').innerHTML=aud.map(a=>`<article>${ic[a[0]]}<h3>${a
  const svc=[
  ['ip','IP and innovation strategy','Turn an invention into a defensible position.',['Invention disclosures and support for patent counsel','Design-around and alternative concepts','IP plans aligned with the commercial goal']],
  ['plan','Product development and design controls','Plan the program so it reaches the market in one piece.',['Development plans and design-control strategy','Design input and requirements review','Trade-offs across engineering, clinical, regulatory and cost','Design controls and quality systems aligned with ISO 13485']],
- ['cad','CAD and design documentation','Expert-level SOLIDWORKS&reg; modeling for every stage of development.',['Product renderings','IP and patent drawings','Design specifications']],
+ ['cad','CAD and design documentation','Expert-level 2D/3D CAD modeling for every stage of development.',['Product renderings','IP and patent drawings','Design specifications']],
  ['test','Testing, verification and validation','Prove the device works, with evidence a reviewer accepts.',['Test method and standards selection','Protocols and acceptance criteria','Interpreting results and next steps']],
  ['dd','Technology assessment, due diligence, and expert witness','Know what you are investing in before you commit.',['Technical feasibility and development risk','Regulatory complexity and path to market','Commercial potential and competition','Expert witness services']],
  ['proto','Prototyping and vendor coordination','Get from a clinical need to parts you can hold and test.',['Prototype objectives and concept design','Selecting and managing machining, molding and test vendors','Design reviews and iteration']],
@@ -425,7 +427,7 @@ const pic={
  f:`<svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect width="320" height="200" fill="#7a4522"/><ellipse cx="140" cy="100" rx="70" ry="44" fill="#f1e6d6"/><circle cx="140" cy="100" r="26" fill="#BF9C6D"/><circle cx="140" cy="100" r="10" fill="#3a200f"/><path d="M196 86 L290 50" stroke="#f1e6d6" stroke-width="7" stroke-linecap="round"/></svg>`
 };
 const proj=[
- ['a','','LightningWire&trade; Transseptal Puncture System','A guidewire system for transseptal puncture, cleared through the FDA 510(k) pathway.',[],'https://www.electrowiremedical.com/'],
+ ['a','','LightningWire&reg; Transseptal Puncture System','A guidewire system for transseptal puncture, cleared through the FDA 510(k) pathway.',[],'https://www.electrowiremedical.com/'],
  ['d','','Novel laparoscopic collection system','',['Project quarterback for company founders - leading contracted cross-functional team','Device design, concept development, supplier sourcing, preclinical feasibility'],''],
  ['e','','Catheter stabilizing system','',['IP development','Concept design'],''],
  ['f','','Ophthalmic surgical tool','',['Design for manufacturing','Concept prototyping/testing'],'']
